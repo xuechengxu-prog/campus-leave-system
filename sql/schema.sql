@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS `verify_code` (
     `id`          bigint      NOT NULL AUTO_INCREMENT COMMENT '主键',
     `target`      varchar(120) NOT NULL COMMENT '邮箱或手机号哈希',
     `scene`       varchar(30)  NOT NULL COMMENT 'RESET_PASSWORD/LOGIN',
-    `code`        varchar(10)  NOT NULL COMMENT '验证码',
+    `code`        varchar(100) NOT NULL COMMENT '验证码哈希（BCrypt）',
     `expire_time` datetime     NOT NULL COMMENT '过期时间',
     `used`        tinyint      NOT NULL DEFAULT 0 COMMENT '0未使用 1已使用',
     `create_time` datetime     DEFAULT CURRENT_TIMESTAMP,
